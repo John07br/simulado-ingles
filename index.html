@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Simulado de Inglês</title>
+<meta name="claude:search" content="Simulado de inglês de múltipla escolha no formato de prova, com questões sorteadas, revisão dos erros com estrutura, bizu e explicação, e envio do resultado por WhatsApp. Parecido com um quiz de gramática e leitura.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#1c2733;--mut:#5b6773;--card:#f3f7fb;--bl:#1f4e79;--or:#d9822b;--ok:#1d7a46;--no:#b3261e;--bd:#cfd8e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202b;--fg:#e8eef4;--mut:#9fb0c0;--card:#1d2d3c;--bl:#6fa8dc;--or:#f0a35c;--ok:#5fd08e;--no:#ff8a80;--bd:#34475a}}
+:root[data-theme="dark"]{--bg:#14202b;--fg:#e8eef4;--mut:#9fb0c0;--card:#1d2d3c;--bl:#6fa8dc;--or:#f0a35c;--ok:#5fd08e;--no:#ff8a80;--bd:#34475a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px;color:var(--bl);font-size:26px}h2{font-size:19px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px;margin:6px 0}
+button,.btn{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--fg);padding:12px 14px;margin:6px 0;width:100%;text-align:left;display:block;box-sizing:border-box;text-decoration:none}
+button:disabled{opacity:.4;cursor:not-allowed}
+.go{background:var(--bl);border-color:var(--bl);color:var(--bg);font-weight:700;text-align:center}
+.alt{border-color:var(--or);text-align:center;font-weight:700}
+.opt.sel{border-color:var(--or);background:var(--bg);font-weight:600}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.top .mut{margin:0}
+.quit{width:auto;margin:0;padding:4px 10px;font-size:13px;border-radius:8px;border:1px solid var(--bd);color:var(--mut);background:transparent}
+.txt{background:var(--card);border-left:5px solid var(--bl);padding:10px 12px;border-radius:8px;font-size:15px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{margin:0}
+.card{border:1px solid var(--bd);border-radius:12px;padding:12px;margin:12px 0;background:var(--card)}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.box{border-left:5px solid var(--or);padding:4px 10px;margin:8px 0}.box b{color:var(--or)}
+.big{font-size:44px;font-weight:800;color:var(--bl);margin:0}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);padding:6px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T={prep:{n:"Preposições",e:"adjetivo + preposição (o par é decorado)",b:"medo, orgulho, cansaço → of · preocupação → about · habilidade → at · diferença → from · alergia → to"},
+pp:{n:"Present perfect × simple past",e:"have/has + particípio (present perfect) · verbo no passado (simple past)",b:"Tem data (yesterday, ago, last, in + ano)? Simple past. Tem for, since, just, already, yet? Present perfect. for = número; since = data."},
+pas:{n:"Passive voice",e:"to be + particípio (+ by)",b:"A coisa sofre a ação, ou tem by? É passiva. Escolha was/were (passado) ou is/are (presente) pelo tempo e pelo número."},
+rep:{n:"Reported speech",e:"said/asked + sujeito + verbo recuado",b:"S-V-T: mude Sujeito, Verbo e Tempo. am/is → was · like → liked · can → could · will → would. Na pergunta, sem do/did."},
+cond:{n:"Second conditional",e:"If + passado, would + verbo base",b:"would em uma parte pede passado na outra. Com be, use were. Nunca will depois de if."},
+comp:{n:"Compound nouns",e:"substantivo + substantivo (a última palavra diz o que é)",b:"A última palavra é o que a coisa é; a primeira diz o tipo. water bottle = garrafa de água (em português a ordem é invertida)."},
+read:{n:"Interpretação de texto",e:"pergunta → palavra-pista → frase seguinte → eliminar",b:"Why → because · Where → lugar · Main idea → conclusão e texto todo · vocabulário → teste a alternativa na frase."}};
+const TXT="Lucas is 15 and lives in Niterói. Last month, his school organized a recycling project. Students collect plastic bottles every Friday because the city has a lot of waste. Lucas was surprised by how much plastic was collected: more than 300 kilos! His teacher said that the project would continue next year. In conclusion, small actions can make a big difference.";
+const R=[
+["prep","She is afraid ___ the dark.",["of","from","at","about"],0,"Medo → afraid of."],
+["prep","I’m not good ___ singing.",["in","at","of","for"],1,"Habilidade → good at. Em português é “bom em”, mas em inglês é at."],
+["prep","He is allergic ___ milk.",["at","of","to","with"],2,"allergic to."],
+["prep","This house is different ___ that one.",["of","to","from","with"],2,"different from."],
+["pp","My father ___ in this company since 2015.",["works","has worked","worked","is work"],1,"since 2015 é um ponto no tempo e a ação continua → has worked."],
+["pp","We ___ to the beach last Sunday.",["have gone","went","has gone","go"],1,"last Sunday é data definida → simple past."],
+["pp","I have ___ eaten sushi.",["never","ago","last","yesterday"],0,"have + ___ + particípio: never cabe. ago, last e yesterday pedem simple past."],
+["pp","They haven’t arrived ___.",["already","yet","just","ago"],1,"Negativa e fim da frase → yet."],
+["pp","She ___ her homework two hours ago.",["has finished","finished","finishes","have finished"],1,"ago = data definida → simple past."],
+["pas","The cake ___ by my mother.",["made","was made","is make","make"],1,"O bolo sofre a ação e há by → was made."],
+["pas","These cars ___ in Brazil.",["are made","is made","make","made"],0,"cars é plural e a frase está no presente → are made."],
+["pas","The Mona Lisa ___ by Leonardo da Vinci.",["painted","was painted","were painted","has paint"],1,"Singular, passado, com by → was painted."],
+["pas","Who was this book ___ by?",["write","wrote","written","writing"],2,"Depois de was, o particípio: written (3ª coluna)."],
+["rep","“I am hungry,” Paul said. → Paul said that he ___ hungry.",["is","was","were","be"],1,"Recuo: am → was, e I → he."],
+["rep","“I live in Recife,” she said. → She said that she ___ in Recife.",["lives","live","lived","is living"],2,"Recuo: live → lived."],
+["rep","“Where do you study?” he asked. → He asked where I ___.",["study","studied","do study","did study"],1,"Pergunta indireta: sem do/did, ordem normal e verbo recuado."],
+["rep","“I will help you,” Ana said. → Ana said that she ___ help me.",["will","would","can","does"],1,"Recuo: will → would."],
+["cond","If I ___ a bike, I would ride to school.",["have","had","will have","would have"],1,"would na 2ª parte → passado depois do if."],
+["cond","If she ___ rich, she would buy a house.",["is","were","will be","has been"],1,"Com be no second conditional, use were."],
+["cond","They would visit us if they ___ closer.",["live","lived","will live","would live"],1,"would na 1ª parte → passado depois do if."],
+["read","What is the main idea of the text?",["Small actions like recycling can help.","Plastic is cheap.","Lucas hates school.","Teachers must collect bottles."],0,"A conclusão (In conclusion...) entrega a ideia principal.",1],
+["read","Where does Lucas live?",["In Niterói.","In Recife.","In Rio.","In São Paulo."],0,"Where → lugar: lives in Niterói.",1],
+["read","Why do students collect bottles?",["Because they need money.","Because the city has a lot of waste.","Because it’s a game.","Because the teacher is angry."],1,"Why → because: because the city has a lot of waste.",1],
+["read","In the text, “surprised” means:",["amazed","bored","angry","sleepy"],0,"more than 300 kilos! mostra uma reação de espanto.",1],
+["prep","We are proud ___ our team.",["of","at","for","to"],0,"proud of."],
+["prep","Are you familiar ___ this app?",["with","of","at","from"],0,"familiar with."],
+["prep","I’m excited ___ the trip.",["about","of","to","at"],0,"Animação → excited about."],
+["pp","I ___ my keys yesterday.",["lost","have lost","has lost","losed"],0,"yesterday é data definida → simple past (lost)."],
+["pp","She has lived in Rio ___ ten years.",["since","for","ago","in"],1,"ten years é uma quantidade → for."],
+["pp","Have you ___ been to São Paulo?",["ever","ago","last","yesterday"],0,"Pergunta de experiência com have → ever."],
+["pp","He has ___ finished the test.",["just","yet","ago","last"],0,"Entre have e o particípio, acabou de → just. O yet vai no fim."],
+["pas","The letters ___ by the postman every day.",["are delivered","is delivered","delivered","deliver"],0,"letters é plural, presente (every day) e há by → are delivered."],
+["rep","“We are tired,” they said. → They said that they ___ tired.",["were","are","was","be"],0,"Recuo: are → were."],
+["cond","If it rained today, we ___ at home.",["would stay","will stay","stayed","stay"],0,"if + passado → would + verbo base."],
+["cond","I would buy that car if I ___ rich.",["were","am","will be","would be"],0,"Com be no second conditional, use were."],
+["comp","A shop where you buy books is a ___.",["book shop","shop book","books shop","shop of book"],0,"A última palavra diz o que é (shop); a primeira, o tipo (book)."],
+["comp","A brush for teeth is a ___.",["toothbrush","brushtooth","tooth of brush","teeth brush"],0,"O tipo vem primeiro (tooth) e o que é vem depois (brush)."],
+["read","What is the main idea of the text?",["Maria helps people and loves her job.","Maria hates her job.","The old man is a nurse.","Hospitals close at night."],0,"A última frase resume: she can help people.",2],
+["read","Why does Maria wake up in the afternoon?",["Because she works the night shift.","Because she is sick.","Because she loves sleeping.","Because the hospital is far."],0,"Why → because: because she works the night shift.",2],
+["read","Who was very scared?",["An old man.","A doctor.","A child.","Maria."],0,"Who → pessoa: an old man who was very scared.",2],
+["read","In the text, “softly” means:",["in a gentle way","loudly","quickly","angrily"],0,"Ela falou com um homem assustado: de forma suave.",2],
+["read","What is the main idea of the text?",["Social media is useful, but needs balance.","Phones should be banned forever.","Teenagers hate school.","Experts use social media."],0,"A última frase entrega: technology is good when it is used with balance.",3],
+["read","Why do some students feel tired at school?",["They sleep less because of too much time online.","They study too much.","They don’t have friends.","The school is far."],0,"Frase certa: some students sleep less. A causa é o tempo online.",3],
+["read","What is the school rule?",["Phones must be kept in a bag during classes.","Phones are free in class.","Students can’t have friends.","Classes are online."],0,"Procure rule: a school in Recife created a rule: phones must be kept in a bag.",3],
+["read","In the text, “focused” means:",["paying attention","sleeping","absent","angry"],0,"Depois da regra, os alunos ficaram mais concentrados.",3]
+].map((a,i)=>({id:i,t:a[0],q:a[1],o:a[2],k:a[3],x:a[4],r:a[5]}));
+const TXS={1:TXT,2:"Maria is a nurse in a small hospital. She wakes up in the afternoon because she works the night shift. Last week, she helped an old man who was very scared. He told her that he had never been in a hospital before. Maria stayed with him all night and spoke softly. In the morning, the man said that he felt much better. Maria loves her job because she can help people.",3:"Many teenagers use social media every day. They can talk to friends, watch videos and share photos. However, experts say that too much time online can be a problem. For example, some students sleep less and are tired at school. Because of this, a school in Recife created a rule: phones must be kept in a bag during classes. Students are now more focused. In my opinion, technology is good when it is used with balance."};
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{return JSON.parse(localStorage.getItem("sim1"))||{h:[],w:[]}}catch(e){return{h:[],w:[]}}};
+const save=d=>{try{localStorage.setItem("sim1",JSON.stringify(d))}catch(e){}};
+let st={};
+function home(){const d=load();
+$("#app").innerHTML=`<h1>Simulado de Inglês</h1><p class=mut>Múltipla escolha, como na prova. As questões e as alternativas mudam de ordem a cada tentativa.</p>
+<button class=go onclick="start('15')">Simulado da prova (15 questões)</button>
+<button class=go onclick="start('all')">Todas as questões (${R.length})</button>
+<button class=alt onclick="start('w')" ${d.w.length?"":"disabled"}>Refazer só os erros (${d.w.length})</button>
+<h2>Treino por conteúdo</h2><div class=grid>${Object.keys(T).map(k=>`<button onclick="start('t','${k}')">${T[k].n}</button>`).join("")}</div>
+${d.h.length?`<h2>Últimas tentativas</h2>${d.h.map(h=>`<div class=row><span>${h.d}</span><b>${h.s}/${h.n}</b></div>`).join("")}`:""}`}
+function start(m,t){const d=load();let l=R.slice();
+if(m==="t")l=l.filter(x=>x.t===t);if(m==="w")l=l.filter(x=>d.w.includes(x.id));
+l=sh(l);if(m==="15")l=l.slice(0,15);if(!l.length)return;
+st={m,t,i:0,a:[],l:l.map(x=>({...x,o:sh(x.o.map((s,i)=>({s,ok:i===x.k})))}))};show()}
+function show(){const x=st.l[st.i],n=st.l.length;
+$("#app").innerHTML=`<div class=bar><i style="width:${st.i/n*100}%"></i></div><div class=top><p class=mut>Questão ${st.i+1} de ${n} · ${T[x.t].n}</p><button class=quit onclick="quit()">Início</button></div>${x.r?`<div class=txt>${TXS[x.r]}</div>`:""}<h2>${x.q}</h2>${x.o.map((o,i)=>`<button class=opt onclick="pick(${i})">${"ABCD"[i]}) ${o.s}</button>`).join("")}<button id=nx class=go disabled onclick="nxt()">${st.i+1<n?"Próxima":"Finalizar"}</button>`;window.scrollTo(0,0)}
+function quit(){if(confirm("Sair do simulado? O progresso atual será perdido."))home()}
+function pick(i){st.a[st.i]=i;document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel",j===i));$("#nx").disabled=false}
+function nxt(){if(st.i+1<st.l.length){st.i++;show()}else finish()}
+const hit=i=>st.l[i].o[st.a[i]].ok;
+function finish(){const d=load(),n=st.l.length;let c=0;const by={};
+st.l.forEach((x,i)=>{const ok=hit(i);by[x.t]=by[x.t]||[0,0];by[x.t][1]++;if(ok){c++;by[x.t][0]++;d.w=d.w.filter(w=>w!==x.id)}else if(!d.w.includes(x.id))d.w.push(x.id)});
+d.h.unshift({d:new Date().toLocaleDateString("pt-BR"),s:c,n});d.h=d.h.slice(0,5);save(d);
+const bad=Object.keys(by).filter(k=>by[k][0]<by[k][1]).map(k=>T[k].n+" ("+(by[k][1]-by[k][0])+")");
+const msg=`Simulado de inglês: ${c}/${n} (${Math.round(c/n*100)}%).`+(bad.length?` Errei em: ${bad.join(", ")}.`:" Acertei tudo!");
+st.by=by;st.c=c;
+$("#app").innerHTML=`<h1>Resultado</h1><p class=big>${c}/${n}</p><p class=mut>${Math.round(c/n*100)}% de acertos</p>
+<div class=card>${Object.keys(by).map(k=>`<div class=row><span>${T[k].n}</span><b class="${by[k][0]===by[k][1]?"ok":"no"}">${by[k][0]}/${by[k][1]}</b></div>`).join("")}</div>
+${c<n?`<button class=go onclick="rev(true)">Revisar meus erros</button>`:""}<button onclick="rev(false)">Ver todas as respostas</button>
+<a class="btn alt" target=_blank rel=noopener href="https://wa.me/?text=${encodeURIComponent(msg)}">Enviar resultado por WhatsApp</a>
+<button onclick="start(st.m,st.t)">Refazer (nova ordem)</button><button onclick="home()">Início</button>`;window.scrollTo(0,0)}
+function rev(only){if(only&&st.c===st.l.length)only=false;
+$("#app").innerHTML=`<h1>Revisão</h1>`+st.l.map((x,i)=>{const ok=hit(i);if(only&&ok)return"";const u=st.l[i].o[st.a[i]].s,r=x.o.find(o=>o.ok).s,t=T[x.t];
+return`<div class=card>${x.r?`<p class=mut>${TXS[x.r]}</p>`:""}<b>${x.q}</b><p>Sua resposta: <span class="${ok?"ok":"no"}">${u}</span>${ok?"":`<br>Correta: <span class=ok>${r}</span>`}</p>
+<div class=box><b>1. Estrutura</b><br>${t.e}</div><div class=box><b>2. Bizu</b><br>${t.b}</div><div class=box><b>3. Por quê</b><br>${x.x}</div></div>`}).join("")+(st.c<st.l.length?`<button onclick="rev(${!only})">${only?"Ver todas":"Ver só os erros"}</button>`:"")+`<button class=go onclick="home()">Início</button>`;window.scrollTo(0,0)}
+home();
+</script>
+</body>
+</html>
