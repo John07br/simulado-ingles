@@ -29,6 +29,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .box{border-left:5px solid var(--or);padding:4px 10px;margin:8px 0}.box b{color:var(--or)}
 .big{font-size:44px;font-weight:800;color:var(--bl);margin:0}
 .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);padding:6px 0}
+.hb{display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -101,11 +102,11 @@ $("#app").innerHTML=`<h1>Simulado de Inglês</h1><p class=mut>Múltipla escolha,
 <button class=go onclick="start('all')">Todas as questões (${R.length})</button>
 <button class=alt onclick="start('w')" ${d.w.length?"":"disabled"}>Refazer só os erros (${d.w.length})</button>
 <h2>Treino por conteúdo</h2><div class=grid>${Object.keys(T).map(k=>`<button onclick="start('t','${k}')">${T[k].n}</button>`).join("")}</div>
-${d.h.length?`<h2>Últimas tentativas</h2>${d.h.map(h=>`<div class=row><span>${h.d}</span><b>${h.s}/${h.n}</b></div>`).join("")}`:""}`}
+${d.h.length?`<h2>Tentativas anteriores (toque para rever)</h2>${d.h.map((h,i)=>`<button class=hb ${h.l?"":"disabled"} onclick="openH(${i})"><span>${h.d}</span><b>${h.s}/${h.n}${h.l?" ›":""}</b></button>`).join("")}`:""}`}
 function start(m,t){const d=load();let l=R.slice();
 if(m==="t")l=l.filter(x=>x.t===t);if(m==="w")l=l.filter(x=>d.w.includes(x.id));
 l=sh(l);if(m==="15")l=l.slice(0,15);if(!l.length)return;
-st={m,t,i:0,a:[],l:l.map(x=>({...x,o:sh(x.o.map((s,i)=>({s,ok:i===x.k})))}))};show()}
+st={m,t,i:0,a:[],l:l.map(x=>({...x,o:sh(x.o.map((s,i)=>({s,i,ok:i===x.k})))}))};show()}
 function show(){const x=st.l[st.i],n=st.l.length;
 $("#app").innerHTML=`<div class=bar><i style="width:${st.i/n*100}%"></i></div><div class=top><p class=mut>Questão ${st.i+1} de ${n} · ${T[x.t].n}</p><button class=quit onclick="quit()">Início</button></div>${x.r?`<div class=txt>${TXS[x.r]}</div>`:""}<h2>${x.q}</h2>${x.o.map((o,i)=>`<button class=opt onclick="pick(${i})">${"ABCD"[i]}) ${o.s}</button>`).join("")}<button id=nx class=go disabled onclick="nxt()">${st.i+1<n?"Próxima":"Finalizar"}</button>`;window.scrollTo(0,0)}
 function quit(){if(confirm("Sair do simulado? O progresso atual será perdido."))home()}
@@ -114,11 +115,12 @@ function nxt(){if(st.i+1<st.l.length){st.i++;show()}else finish()}
 const hit=i=>st.l[i].o[st.a[i]].ok;
 function finish(){const d=load(),n=st.l.length;let c=0;const by={};
 st.l.forEach((x,i)=>{const ok=hit(i);by[x.t]=by[x.t]||[0,0];by[x.t][1]++;if(ok){c++;by[x.t][0]++;d.w=d.w.filter(w=>w!==x.id)}else if(!d.w.includes(x.id))d.w.push(x.id)});
-d.h.unshift({d:new Date().toLocaleDateString("pt-BR"),s:c,n});d.h=d.h.slice(0,5);save(d);
+d.h.unshift({d:new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}),s:c,n,m:st.m,t:st.t,by,l:st.l.map((x,i)=>({id:x.id,p:x.o.map(o=>o.i),a:st.a[i]}))});d.h=d.h.slice(0,10);save(d);st.by=by;st.c=c;st.when="";result()}
+function openH(i){const h=load().h[i];if(!h||!h.l)return;st={m:h.m,t:h.t,i:0,when:h.d,by:h.by,c:h.s,a:h.l.map(e=>e.a),l:h.l.map(e=>{const x=R[e.id];return{...x,o:e.p.map(k=>({s:x.o[k],ok:k===x.k}))}})};result()}
+function result(){const by=st.by,c=st.c,n=st.l.length;
 const bad=Object.keys(by).filter(k=>by[k][0]<by[k][1]).map(k=>T[k].n+" ("+(by[k][1]-by[k][0])+")");
 const msg=`Simulado de inglês: ${c}/${n} (${Math.round(c/n*100)}%).`+(bad.length?` Errei em: ${bad.join(", ")}.`:" Acertei tudo!");
-st.by=by;st.c=c;
-$("#app").innerHTML=`<h1>Resultado</h1><p class=big>${c}/${n}</p><p class=mut>${Math.round(c/n*100)}% de acertos</p>
+$("#app").innerHTML=`<h1>Resultado</h1>${st.when?`<p class=mut>Tentativa de ${st.when}</p>`:""}<p class=big>${c}/${n}</p><p class=mut>${Math.round(c/n*100)}% de acertos</p>
 <div class=card>${Object.keys(by).map(k=>`<div class=row><span>${T[k].n}</span><b class="${by[k][0]===by[k][1]?"ok":"no"}">${by[k][0]}/${by[k][1]}</b></div>`).join("")}</div>
 ${c<n?`<button class=go onclick="rev(true)">Revisar meus erros</button>`:""}<button onclick="rev(false)">Ver todas as respostas</button>
 <a class="btn alt" target=_blank rel=noopener href="https://wa.me/?text=${encodeURIComponent(msg)}">Enviar resultado por WhatsApp</a>

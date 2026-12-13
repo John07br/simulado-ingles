@@ -8,14 +8,15 @@ Mini site de simulados de inglês no formato de prova (múltipla escolha), feito
 - 45 questões de múltipla escolha: preposições, present perfect × simple past, passiva, reported speech, second conditional, compound nouns e interpretação de texto
 - Ordem das questões **e das alternativas** sorteada a cada tentativa
 - Modos: simulado de 15 questões, todas as questões, treino por conteúdo e refazer só os erros
-- Resultado com acertos por conteúdo e histórico das últimas tentativas
+- Resultado com acertos por conteúdo
+- Histórico das últimas 10 tentativas: dá para abrir cada uma e rever o resultado por conteúdo e todas as respostas
 - Revisão dos erros em 3 passos: **estrutura**, **bizu** (como identificar rápido) e **por quê**
 - Envio opcional do resultado por WhatsApp
 - Funciona no celular, com tema claro e escuro
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puro, em um único arquivo, sem dependências nem servidor. O progresso fica no `localStorage` do navegador.
+HTML, CSS e JavaScript puro, em um único arquivo, sem dependências nem servidor. O progresso e o histórico ficam no `localStorage` do navegador (nada vai para um servidor).
 
 ## Como usar
 
@@ -23,13 +24,7 @@ Abra a página publicada em GitHub Pages ou o `index.html` direto no navegador.
 
 ### Envio por WhatsApp
 
-O número não fica no código. Para ativar o botão, abra a página com o parâmetro `wa` (DDI + DDD + número, só dígitos):
-
-```
-https://SEU-USUARIO.github.io/simulado-ingles/?wa=5521999999999
-```
-
-Sem o parâmetro, o botão não aparece.
+O botão abre o WhatsApp com o resultado pronto; a pessoa escolhe o contato. Nenhum número fica no código.
 
 ## Como adicionar questões
 
@@ -39,10 +34,13 @@ No `index.html`, cada questão é um item da lista `R`:
 ["tópico", "enunciado", ["alt A","alt B","alt C","alt D"], índiceDaCorreta, "explicação", idDoTexto]
 ```
 
+**Não reordene a lista:** o histórico guarda cada questão pela posição, então novas questões entram sempre no final.
+
 O último campo só é usado nas questões de leitura (`1`, `2` ou `3`, que apontam para o texto em `TXS`). Os tópicos, com estrutura e bizu, ficam no objeto `T`.
 
 ## Ideias futuras
 
 - Separar questões em um arquivo JSON
 - Cronômetro opcional
+- Botão para limpar o histórico
 - Exportar o histórico
