@@ -5,8 +5,9 @@ Mini site de simulados de inglês no formato de prova (múltipla escolha), feito
 
 ## Recursos
 
-- 45 questões de múltipla escolha: preposições, present perfect × simple past, passiva, reported speech, second conditional, compound nouns e interpretação de texto
+- 56 questões de múltipla escolha: preposições, present perfect, simple past, present perfect × simple past (comparação), passiva, reported speech, second conditional, compound nouns e interpretação de texto
 - Ordem das questões **e das alternativas** sorteada a cada tentativa
+- Present perfect e simple past podem ser treinados separadamente ou em comparação
 - Modos: simulado de 15 questões, todas as questões, treino por conteúdo e refazer só os erros
 - Resultado com acertos por conteúdo
 - Histórico das últimas 10 tentativas: dá para abrir cada uma e rever o resultado por conteúdo e todas as respostas

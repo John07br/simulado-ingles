@@ -36,7 +36,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <main id="app"></main>
 <script>
 const T={prep:{n:"Preposições",e:"adjetivo + preposição (o par é decorado)",b:"medo, orgulho, cansaço → of · preocupação → about · habilidade → at · diferença → from · alergia → to"},
-pp:{n:"Present perfect × simple past",e:"have/has + particípio (present perfect) · verbo no passado (simple past)",b:"Tem data (yesterday, ago, last, in + ano)? Simple past. Tem for, since, just, already, yet? Present perfect. for = número; since = data."},
+pperf:{n:"Present perfect",e:"have/has + particípio (3ª coluna da tabela de verbos). have com I/you/we/they; has com he/she/it.",b:"for + período (ten years) · since + momento (2015, Monday, I was ten) · just e already entre have e o particípio · yet no fim · ever/never para experiência. Nunca com yesterday, ago ou last."},
+past:{n:"Simple past",e:"Regular: verbo + -ed. Irregular: forma do passado (go → went). Negativa: didn’t + verbo base. Pergunta: Did + sujeito + verbo base.",b:"Marcadores: yesterday, last week, two days ago, in + ano. Depois de did/didn’t o verbo volta ao base (Did you see…? I didn’t know…). Não use have/has."},
+pp:{n:"Present perfect × simple past",e:"Present perfect: have/has + particípio. Liga o passado ao presente (a situação continua ou o resultado vale agora). Simple past: verbo no passado, ação terminada, com momento definido.",b:"1) Marcadores de simple past (já terminou): yesterday, last week, two days ago, in 2015. 2) Marcadores de present perfect: for, since, just, already, yet, ever, never. 3) for = quanto tempo (ten years, two hours). since = desde quando (2015, Monday, I was ten). 4) CUIDADO com o ano: since 2015 → has lived (continua); in 2015 → lived (terminou). Nunca use have/has com in 2015, ago, yesterday ou last."},
 pas:{n:"Passive voice",e:"to be + particípio (+ by)",b:"A coisa sofre a ação, ou tem by? É passiva. Escolha was/were (passado) ou is/are (presente) pelo tempo e pelo número."},
 rep:{n:"Reported speech",e:"said/asked + sujeito + verbo recuado",b:"S-V-T: mude Sujeito, Verbo e Tempo. am/is → was · like → liked · can → could · will → would. Na pergunta, sem do/did."},
 cond:{n:"Second conditional",e:"If + passado, would + verbo base",b:"would em uma parte pede passado na outra. Com be, use were. Nunca will depois de if."},
@@ -48,11 +50,11 @@ const R=[
 ["prep","I’m not good ___ singing.",["in","at","of","for"],1,"Habilidade → good at. Em português é “bom em”, mas em inglês é at."],
 ["prep","He is allergic ___ milk.",["at","of","to","with"],2,"allergic to."],
 ["prep","This house is different ___ that one.",["of","to","from","with"],2,"different from."],
-["pp","My father ___ in this company since 2015.",["works","has worked","worked","is work"],1,"since 2015 é um ponto no tempo e a ação continua → has worked."],
-["pp","We ___ to the beach last Sunday.",["have gone","went","has gone","go"],1,"last Sunday é data definida → simple past."],
-["pp","I have ___ eaten sushi.",["never","ago","last","yesterday"],0,"have + ___ + particípio: never cabe. ago, last e yesterday pedem simple past."],
-["pp","They haven’t arrived ___.",["already","yet","just","ago"],1,"Negativa e fim da frase → yet."],
-["pp","She ___ her homework two hours ago.",["has finished","finished","finishes","have finished"],1,"ago = data definida → simple past."],
+["pp","My father ___ in this company since 2015.",["works","has worked","worked","is work"],1,"since 2015 = desde 2015, e ele ainda trabalha lá → present perfect: has worked. Se fosse in 2015 (um momento que terminou), seria simple past: worked in 2015."],
+["pp","We ___ to the beach last Sunday.",["have gone","went","has gone","go"],1,"last Sunday é um momento definido que já terminou → simple past: went. Com last, yesterday, ago e in + ano não se usa have/has."],
+["pperf","I have ___ eaten sushi.",["never","ago","last","yesterday"],0,"Depois de have, a palavra vai antes do particípio: never = nunca (eaten é o particípio). ago, last e yesterday são marcadores de simple past e não combinam com have."],
+["pperf","They haven’t arrived ___.",["already","yet","just","ago"],1,"Negativa com a palavra no fim da frase → yet (ainda). already e just ficam entre have e o particípio."],
+["pp","She ___ her homework two hours ago.",["has finished","finished","finishes","have finished"],1,"ago marca um momento que já terminou (há duas horas) → simple past: finished. Com ago nunca se usa have/has."],
 ["pas","The cake ___ by my mother.",["made","was made","is make","make"],1,"O bolo sofre a ação e há by → was made."],
 ["pas","These cars ___ in Brazil.",["are made","is made","make","made"],0,"cars é plural e a frase está no presente → are made."],
 ["pas","The Mona Lisa ___ by Leonardo da Vinci.",["painted","was painted","were painted","has paint"],1,"Singular, passado, com by → was painted."],
@@ -71,10 +73,10 @@ const R=[
 ["prep","We are proud ___ our team.",["of","at","for","to"],0,"proud of."],
 ["prep","Are you familiar ___ this app?",["with","of","at","from"],0,"familiar with."],
 ["prep","I’m excited ___ the trip.",["about","of","to","at"],0,"Animação → excited about."],
-["pp","I ___ my keys yesterday.",["lost","have lost","has lost","losed"],0,"yesterday é data definida → simple past (lost)."],
-["pp","She has lived in Rio ___ ten years.",["since","for","ago","in"],1,"ten years é uma quantidade → for."],
-["pp","Have you ___ been to São Paulo?",["ever","ago","last","yesterday"],0,"Pergunta de experiência com have → ever."],
-["pp","He has ___ finished the test.",["just","yet","ago","last"],0,"Entre have e o particípio, acabou de → just. O yet vai no fim."],
+["pp","I ___ my keys yesterday.",["lost","have lost","has lost","losed"],0,"yesterday é um momento definido que já terminou → simple past: lost. Com have lost, a frase não aceitaria yesterday."],
+["pperf","She has lived in Rio ___ ten years.",["since","for","ago","in"],1,"ten years responde “por quanto tempo?” → for. Since precisa de um ponto no tempo (since 2015). Com has lived, in e ago não servem."],
+["pperf","Have you ___ been to São Paulo?",["ever","ago","last","yesterday"],0,"Pergunta sobre experiência de vida (alguma vez) → ever, entre have e o particípio."],
+["pperf","He has ___ finished the test.",["just","yet","ago","last"],0,"Entre has e o particípio, “acabou de” → just. O yet iria no fim da frase."],
 ["pas","The letters ___ by the postman every day.",["are delivered","is delivered","delivered","deliver"],0,"letters é plural, presente (every day) e há by → are delivered."],
 ["rep","“We are tired,” they said. → They said that they ___ tired.",["were","are","was","be"],0,"Recuo: are → were."],
 ["cond","If it rained today, we ___ at home.",["would stay","will stay","stayed","stay"],0,"if + passado → would + verbo base."],
@@ -88,7 +90,18 @@ const R=[
 ["read","What is the main idea of the text?",["Social media is useful, but needs balance.","Phones should be banned forever.","Teenagers hate school.","Experts use social media."],0,"A última frase entrega: technology is good when it is used with balance.",3],
 ["read","Why do some students feel tired at school?",["They sleep less because of too much time online.","They study too much.","They don’t have friends.","The school is far."],0,"Frase certa: some students sleep less. A causa é o tempo online.",3],
 ["read","What is the school rule?",["Phones must be kept in a bag during classes.","Phones are free in class.","Students can’t have friends.","Classes are online."],0,"Procure rule: a school in Recife created a rule: phones must be kept in a bag.",3],
-["read","In the text, “focused” means:",["paying attention","sleeping","absent","angry"],0,"Depois da regra, os alunos ficaram mais concentrados.",3]
+["read","In the text, “focused” means:",["paying attention","sleeping","absent","angry"],0,"Depois da regra, os alunos ficaram mais concentrados.",3],
+["pp","She has lived in Rio ___ 2015.",["since","in","for","ago"],0,"2015 é um ano (ponto no tempo) e ela ainda mora lá → has lived since 2015. Com in 2015 o verbo vai para o simple past: She lived in Rio in 2015."],
+["pp","She lived in Rio ___ 2015.",["in","since","for","ago"],0,"O verbo está no simple past (lived) e a ação terminou → in 2015. Since 2015 pede have/has: She has lived in Rio since 2015."],
+["pperf","My sister ___ never been to Europe.",["has","have","does","is"],0,"sister = she → has + particípio (been). never fica entre has e o particípio."],
+["pperf","They have ___ their homework already.",["do","did","done","doing"],2,"Depois de have, o particípio (3ª coluna): do – did – done."],
+["pperf","I have known her ___ I was ten.",["since","for","ago","in"],0,"I was ten é um momento no passado (desde quando) → since. For pediria um período, como ten years."],
+["past","Last year, we ___ to Paris.",["went","go","gone","goes"],0,"last year é um momento terminado → simple past. go – went – gone: gone é o particípio, usado com have."],
+["past","She ___ a movie last night.",["watched","watchs","watching","has watched"],0,"Verbo regular: + -ed. last night marca simple past, então has watched não serve."],
+["past","I didn’t ___ the answer.",["know","knew","known","knowing"],0,"Depois de didn’t, o verbo volta ao base: know."],
+["past","___ you see him yesterday?",["Did","Do","Have","Are"],0,"Pergunta no passado: Did + sujeito + verbo base. yesterday = simple past."],
+["past","He ___ his phone two days ago.",["lost","has lost","loses","losing"],0,"ago = momento terminado → simple past: lost."],
+["past","They ___ in London in 2018.",["lived","have lived","live","living"],0,"in 2018 marca um período que terminou → simple past: lived."]
 ].map((a,i)=>({id:i,t:a[0],q:a[1],o:a[2],k:a[3],x:a[4],r:a[5]}));
 const TXS={1:TXT,2:"Maria is a nurse in a small hospital. She wakes up in the afternoon because she works the night shift. Last week, she helped an old man who was very scared. He told her that he had never been in a hospital before. Maria stayed with him all night and spoke softly. In the morning, the man said that he felt much better. Maria loves her job because she can help people.",3:"Many teenagers use social media every day. They can talk to friends, watch videos and share photos. However, experts say that too much time online can be a problem. For example, some students sleep less and are tired at school. Because of this, a school in Recife created a rule: phones must be kept in a bag during classes. Students are now more focused. In my opinion, technology is good when it is used with balance."};
 const $=s=>document.querySelector(s);
@@ -116,7 +129,7 @@ const hit=i=>st.l[i].o[st.a[i]].ok;
 function finish(){const d=load(),n=st.l.length;let c=0;const by={};
 st.l.forEach((x,i)=>{const ok=hit(i);by[x.t]=by[x.t]||[0,0];by[x.t][1]++;if(ok){c++;by[x.t][0]++;d.w=d.w.filter(w=>w!==x.id)}else if(!d.w.includes(x.id))d.w.push(x.id)});
 d.h.unshift({d:new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}),s:c,n,m:st.m,t:st.t,by,l:st.l.map((x,i)=>({id:x.id,p:x.o.map(o=>o.i),a:st.a[i]}))});d.h=d.h.slice(0,10);save(d);st.by=by;st.c=c;st.when="";result()}
-function openH(i){const h=load().h[i];if(!h||!h.l)return;st={m:h.m,t:h.t,i:0,when:h.d,by:h.by,c:h.s,a:h.l.map(e=>e.a),l:h.l.map(e=>{const x=R[e.id];return{...x,o:e.p.map(k=>({s:x.o[k],ok:k===x.k}))}})};result()}
+function openH(i){const h=load().h[i];if(!h||!h.l)return;st={m:h.m,t:h.t,i:0,when:h.d,a:h.l.map(e=>e.a),l:h.l.map(e=>{const x=R[e.id];return{...x,o:e.p.map(k=>({s:x.o[k],ok:k===x.k}))}})};const by={};st.c=0;st.l.forEach((x,i)=>{by[x.t]=by[x.t]||[0,0];by[x.t][1]++;if(hit(i)){by[x.t][0]++;st.c++}});st.by=by;result()}
 function result(){const by=st.by,c=st.c,n=st.l.length;
 const bad=Object.keys(by).filter(k=>by[k][0]<by[k][1]).map(k=>T[k].n+" ("+(by[k][1]-by[k][0])+")");
 const msg=`Simulado de inglês: ${c}/${n} (${Math.round(c/n*100)}%).`+(bad.length?` Errei em: ${bad.join(", ")}.`:" Acertei tudo!");
